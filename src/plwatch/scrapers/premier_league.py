@@ -73,7 +73,9 @@ def build_snapshot():
         if kickoff is None:
             continue
         entry = {"kickoff": kickoff, "fixture": fixture}
-        if fixture.get("finished") is True:
+        # FPL sets "finished" only after bonus points are confirmed, which can be hours
+        # after full time. "finished_provisional" is set once the match is over.
+        if fixture.get("finished") is True or fixture.get("finished_provisional") is True:
             finished_fixtures.append(entry)
         elif kickoff >= now:
             upcoming_fixtures.append(entry)
